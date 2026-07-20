@@ -1,0 +1,65 @@
+:root {
+  color: #1f302d;
+  background: #f4f1e9;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, textarea, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+::selection { color: #fff; background: #d96845; }
+
+.ant-form-item { margin-bottom: 17px; }
+.ant-form-item .ant-form-item-label { padding-bottom: 6px; }
+.ant-form-item .ant-form-item-label > label { color: #52625e; font-size: 11px; font-weight: 600; }
+.ant-input-affix-wrapper,
+.ant-picker,
+.ant-select-selector,
+.ant-input-number,
+.ant-segmented { box-shadow: none !important; }
+.ant-input-affix-wrapper-focused,
+.ant-picker-focused,
+.ant-select-focused .ant-select-selector,
+.ant-input-number-focused { border-color: #d96845 !important; }
+.ant-segmented { padding: 4px; background: #f1eee7; }
+.ant-segmented-item { min-height: 34px; display: grid; place-items: center; color: #687773; font-size: 11px; }
+.ant-segmented-item-selected { color: #29453f; box-shadow: 0 3px 10px rgba(39,70,63,.08); }
+
+.trip-map-marker {
+  --marker-color: #d96845;
+  width: 43px;
+  height: 49px;
+  padding: 0 0 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 8px;
+  color: #fff;
+  background: var(--marker-color);
+  box-shadow: 0 8px 18px rgba(25,55,49,.24);
+  transform: rotate(-45deg);
+  cursor: pointer;
+}
+.trip-map-marker > * { transform: rotate(45deg); }
+.trip-map-marker span { font-size: 15px; font-weight: 800; line-height: 1; }
+.trip-map-marker small { margin-top: 2px; font-size: 7px; font-weight: 700; letter-spacing: .04em; }
+.trip-map-info { min-width: 220px; max-width: 280px; padding: 15px 16px 12px; font-family: Inter, "PingFang SC", sans-serif; }
+.trip-map-info small { color: #d96845; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+.trip-map-info strong { display: block; margin: 4px 0 5px; color: #25443e; font-size: 15px; }
+.trip-map-info p { margin: 0 0 9px; color: #74817e; font-size: 10px; }
+.trip-map-info div { display: flex; gap: 12px; color: #8c9693; font-size: 9px; }
+.trip-map-info div span:first-child { color: #d49b37; }
+.amap-info-content { padding: 0 !important; border-radius: 14px !important; overflow: hidden; }
+.amap-info-close { top: 8px !important; right: 8px !important; }
+
+@media print {
+  [data-html2canvas-ignore] { display: none !important; }
+}

@@ -1,0 +1,12 @@
+/trip_planner/backend/.env
+/trip_planner/frontend/node_modules/
+/trip_planner/frontend/dist/
+/trip_planner/frontend/.env
+/trip_planner/frontend/.env.production
+/trip_planner/frontend/.env.local
+/trip_planner/frontend/.env.*.local
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.idea/

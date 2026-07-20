@@ -1,0 +1,28 @@
+[Unit]
+Description=HelloAgents Trip Planner API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tripplanner
+Group=tripplanner
+WorkingDirectory=/opt/helloagents/current/trip_planner/backend
+EnvironmentFile=/etc/helloagents-trip-planner/backend.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/helloagents/current:/opt/helloagents/current/trip_planner/backend
+Environment=PATH=/opt/helloagents/current/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+Environment=HOME=/var/lib/tripplanner
+Environment=UV_CACHE_DIR=/var/cache/tripplanner/uv
+ExecStart=/opt/helloagents/current/.venv/bin/uvicorn app.api.main:app --host 127.0.0.1 --port 18000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=60
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

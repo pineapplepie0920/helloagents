@@ -10,3 +10,11 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .idea/
+
+# Runtime data and generated reports
+/memory_data/
+/knowledge_base/
+/demo/**/memory_data/
+/demo/**/knowledge_base/
+/demo/learn_assistant/learning_report_*.json
+/tmp/

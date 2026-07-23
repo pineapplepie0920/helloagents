@@ -18,7 +18,7 @@ Environment=SEARCH_API=hybrid
 Environment=ENABLE_NOTES=true
 Environment=NOTES_WORKSPACE=/var/lib/deepresearch/notes
 Environment=SEARCH_CACHE_DIR=/var/cache/deepresearch/search
-ExecStart=/opt/helloagents-deep-research/current/.venv/bin/uvicorn deep_research.backend.src.main:app --host 127.0.0.1 --port 19020 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+ExecStart=/opt/helloagents-deep-research/current/.venv/bin/uvicorn deep_research.backend.src.main:app --host 127.0.0.1 --port 18081 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
 Restart=on-failure
 RestartSec=5
 TimeoutStartSec=60

@@ -14,7 +14,7 @@ Environment=PYTHONPATH=/opt/helloagents-trip-planner/current/backend
 Environment=PATH=/opt/helloagents-trip-planner/current/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
 Environment=HOME=/var/lib/tripplanner
 Environment=UV_CACHE_DIR=/var/cache/tripplanner/uv
-ExecStart=/opt/helloagents-trip-planner/current/.venv/bin/uvicorn app.api.main:app --host 127.0.0.1 --port 18000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+ExecStart=/opt/helloagents-trip-planner/current/.venv/bin/uvicorn app.api.main:app --host 127.0.0.1 --port 18080 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
 Restart=on-failure
 RestartSec=5
 TimeoutStartSec=60

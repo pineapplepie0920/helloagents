@@ -1,4 +1,11 @@
 /trip_planner/backend/.env
+/deep_research/backend/.env
+/deep_research/backend/cache/
+/deep_research/backend/notes/
+/deep_research/frontend/node_modules/
+/deep_research/frontend/dist/
+/deep_research/frontend/.env
+/deep_research/frontend/.env.local
 /trip_planner/frontend/node_modules/
 /trip_planner/frontend/dist/
 /trip_planner/frontend/.env

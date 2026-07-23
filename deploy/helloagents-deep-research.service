@@ -1,0 +1,34 @@
+[Unit]
+Description=HelloAgents Deep Research API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deepresearch
+Group=deepresearch
+WorkingDirectory=/opt/helloagents-deep-research/current
+EnvironmentFile=/etc/helloagents-deep-research.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/helloagents-deep-research/current
+Environment=PATH=/opt/helloagents-deep-research/current/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+Environment=HOME=/var/lib/deepresearch
+Environment=LLM_PROVIDER=qwen
+Environment=SEARCH_API=hybrid
+Environment=ENABLE_NOTES=true
+Environment=NOTES_WORKSPACE=/var/lib/deepresearch/notes
+Environment=SEARCH_CACHE_DIR=/var/cache/deepresearch/search
+ExecStart=/opt/helloagents-deep-research/current/.venv/bin/uvicorn deep_research.backend.src.main:app --host 127.0.0.1 --port 19020 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=60
+TimeoutStopSec=30
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/deepresearch /var/cache/deepresearch
+
+[Install]
+WantedBy=multi-user.target

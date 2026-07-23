@@ -1,18 +1,19 @@
+# Example configuration: replace the domain, certificate paths, and ports for your environment.
 server {
     listen 80;
     listen [::]:80;
-    server_name example.com;
+    server_name trip-planner.example.com;
 
-    return 308 https://example.com:11443$request_uri;
+    return 308 https://trip-planner.example.com$request_uri;
 }
 
 server {
-    listen 11443 ssl http2;
-    listen [::]:11443 ssl http2;
-    server_name example.com 192.0.2.10;
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name trip-planner.example.com;
 
-    ssl_certificate /etc/nginx/ssl/example.com.cer;
-    ssl_certificate_key /etc/nginx/ssl/example.com.key;
+    ssl_certificate /etc/nginx/ssl/trip-planner.example.com.cer;
+    ssl_certificate_key /etc/nginx/ssl/trip-planner.example.com.key;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_timeout 1d;
     ssl_session_cache shared:TripPlannerSSL:10m;
